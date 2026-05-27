@@ -1,20 +1,22 @@
 # Fractional Visualizer
 
-A self-contained fractional-inch, drill-size, and tap-drill visualizer for shop and maker workflows.
+A self-contained desktop fractional-inch, drill-size, and tap-drill visualizer for shop and maker workflows.
 
-The app is intentionally built as plain HTML, CSS, and JavaScript. It does not use a package manager, CDN, build step, or online assets, so cloning the repository is enough to run it on another computer.
+The app is built with Python and Tkinter from the standard library. It does not use a package manager, browser runtime, CDN, build step, or online assets.
 
 ## Run
 
-Open `index.html` directly in any modern browser.
-
-You can also serve the folder locally with Python:
+Install Python 3.10 or newer, then run:
 
 ```powershell
-python tools/serve.py
+python fractional_visualizer.py
 ```
 
-Then open the URL printed in the terminal.
+On Windows, you can also run or double-click:
+
+```powershell
+.\run_windows.bat
+```
 
 ## What It Does
 
@@ -23,6 +25,7 @@ Then open the URL printed in the terminal.
 - Shows the nearest fractional, number, letter, and metric drill sizes.
 - Includes a tap-drill helper for common inch and metric threads.
 - Draws a live fractional ruler for the current value.
+- Opens as a normal desktop window instead of a browser page.
 
 ## Input Examples
 
@@ -33,7 +36,7 @@ Then open the URL printed in the terminal.
 
 ## Verify
 
-The repository includes no-dependency integrity checks:
+The repository includes no-dependency checks:
 
 ```powershell
 python -m unittest discover tests
