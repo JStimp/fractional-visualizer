@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fractional Visualizer</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-band" aria-labelledby="app-title">
+        <div class="title-block">
+          <p class="eyebrow">Shop measurement tool</p>
+          <h1 id="app-title">Fractional Visualizer</h1>
+        </div>
+
+        <form class="controls" id="controls">
+          <label class="field">
+            <span>Measurement</span>
+            <input id="measurement" name="measurement" inputmode="decimal" autocomplete="off" value="7/16" aria-describedby="measurement-help">
+            <small id="measurement-help">Fractions, decimals, or millimeters</small>
+          </label>
+
+          <label class="field compact">
+            <span>Unit</span>
+            <select id="unit" name="unit">
+              <option value="in">inch</option>
+              <option value="mm">mm</option>
+            </select>
+          </label>
+
+          <label class="field compact">
+            <span>Denominator</span>
+            <select id="denominator" name="denominator">
+              <option value="16">1/16</option>
+              <option value="32">1/32</option>
+              <option value="64" selected>1/64</option>
+              <option value="128">1/128</option>
+            </select>
+          </label>
+
+          <label class="field compact">
+            <span>Round</span>
+            <select id="rounding" name="rounding">
+              <option value="nearest" selected>nearest</option>
+              <option value="down">down</option>
+              <option value="up">up</option>
+            </select>
+          </label>
+        </form>
+      </section>
+
+      <section class="results-band" aria-live="polite">
+        <div class="primary-result">
+          <span class="result-label">Nearest fraction</span>
+          <strong id="fraction-output">7/16"</strong>
+          <span id="error-output" class="muted">exact</span>
+        </div>
+
+        <dl class="summary-grid">
+          <div>
+            <dt>Decimal inch</dt>
+            <dd id="decimal-output">0.4375"</dd>
+          </div>
+          <div>
+            <dt>Millimeters</dt>
+            <dd id="metric-output">11.1125 mm</dd>
+          </div>
+          <div>
+            <dt>Nearest drill</dt>
+            <dd id="nearest-drill-output">7/16" fractional</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd id="status-output">Ready</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="tool-panel visual-panel">
+          <div class="panel-heading">
+            <h2>Ruler</h2>
+            <span id="ruler-span" class="muted">fractional inch view</span>
+          </div>
+          <canvas id="ruler" width="1100" height="260" aria-label="Fractional ruler visualization"></canvas>
+        </div>
+
+        <div class="tool-panel">
+          <div class="panel-heading">
+            <h2>Tap Drill</h2>
+            <span id="tap-status" class="muted">Common thread helper</span>
+          </div>
+          <label class="field inline">
+            <span>Thread</span>
+            <select id="thread"></select>
+          </label>
+          <dl class="tap-grid">
+            <div>
+              <dt>Major size</dt>
+              <dd id="tap-major">0.2500"</dd>
+            </div>
+            <div>
+              <dt>Pitch</dt>
+              <dd id="tap-pitch">20 TPI</dd>
+            </div>
+            <div>
+              <dt>Tap drill</dt>
+              <dd id="tap-drill">0.2000"</dd>
+            </div>
+            <div>
+              <dt>Nearest stock drill</dt>
+              <dd id="tap-nearest">#7 number</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="tool-panel table-panel">
+        <div class="panel-heading">
+          <h2>Closest Drill Sizes</h2>
+          <span id="drill-count" class="muted">ranked by absolute error</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Drill</th>
+                <th>Type</th>
+                <th>Decimal</th>
+                <th>Metric</th>
+                <th>Error</th>
+              </tr>
+            </thead>
+            <tbody id="drill-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,300 @@
+:root {
+  --bg: #f5f7f8;
+  --ink: #17202a;
+  --muted: #63707c;
+  --line: #d6dde3;
+  --panel: #ffffff;
+  --panel-soft: #eef5f2;
+  --accent: #0f766e;
+  --accent-dark: #0b5d57;
+  --warn: #a8551b;
+  --error: #b42318;
+  --shadow: 0 10px 30px rgba(24, 36, 47, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.45;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1220px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.control-band,
+.results-band,
+.tool-panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.control-band {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 2fr);
+  gap: 22px;
+  align-items: end;
+  padding: 22px;
+  border-radius: 8px 8px 0 0;
+}
+
+.title-block {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: 1.02rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.3fr) repeat(3, minmax(120px, 0.7fr));
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field.inline {
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.field span,
+dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.field small,
+.muted {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #b8c3cc;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 9px 11px;
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid rgba(15, 118, 110, 0.18);
+  border-color: var(--accent);
+}
+
+.results-band {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+  gap: 18px;
+  padding: 18px 22px;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--panel-soft);
+}
+
+.primary-result {
+  display: grid;
+  gap: 3px;
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.primary-result strong {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 0.95;
+}
+
+.summary-grid,
+.tap-grid {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+}
+
+.tap-grid {
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+}
+
+dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.tool-panel {
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.visual-panel {
+  min-width: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbfcfd;
+}
+
+.table-panel {
+  margin-top: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.good {
+  color: var(--accent-dark);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.error {
+  color: var(--error);
+}
+
+@media (max-width: 900px) {
+  .control-band,
+  .results-band,
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls,
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1220px);
+    padding-top: 10px;
+  }
+
+  .control-band,
+  .results-band,
+  .tool-panel {
+    padding: 14px;
+  }
+
+  .controls,
+  .summary-grid,
+  .tap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.inline {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-heading {
+    display: grid;
+  }
+
+  canvas {
+    height: 230px;
+  }
+}
